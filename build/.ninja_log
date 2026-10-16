@@ -1,0 +1,17 @@
+# ninja log v7
+2	385	1792083887765220935	CMakeFiles/snatcher.dir/src/downloader.cpp.o	3a3539f1c3c3d8b9
+385	450	1792083888148230113	snatcher	1314537017eac03
+1	24	1792085248162151510	build.ninja	b7d6693cc10332ae
+1	24	1792085248162151510	/home/neyo/coding/music-snatcher/build/cmake_install.cmake	b7d6693cc10332ae
+3	328	1792083887766220959	CMakeFiles/snatcher.dir/src/main.cpp.o	6efbf940e9eebf74
+31	259	1792082113342956368	CMakeFiles/snatcher.dir/src/can_resolve.cpp.o	aab271114664826d
+0	23	1792085248162151510	build.ninja	b7d6693cc10332ae
+0	23	1792085248162151510	/home/neyo/coding/music-snatcher/build/cmake_install.cmake	b7d6693cc10332ae
+1	405	1792085248169762995	CMakeFiles/snatcher.dir/src/main.cpp.o	6d3711ca3f8c278d
+1	478	1792085248168916417	CMakeFiles/snatcher.dir/src/downloader.cpp.o	89f4aba0073a3463
+478	544	1792085248645927896	snatcher	1314537017eac03
+157	4196	1792152089957870385	CMakeFiles/snatcher.dir/src/downloader.cpp.o	89f4aba0073a3463
+1	661	1792152221966961523	CMakeFiles/snatcher.dir/src/downloader.cpp.o	89f4aba0073a3463
+3	679	1792152455835436067	CMakeFiles/snatcher.dir/src/main.cpp.o	6d3711ca3f8c278d
+2	733	1792152455834436043	CMakeFiles/snatcher.dir/src/downloader.cpp.o	89f4aba0073a3463
+733	873	1792152456565453153	snatcher	1314537017eac03

@@ -1,0 +1,25 @@
+{
+  "date": "2026-10-16T00:33:04.885718597+07:00",
+  "data": {
+    "/home/neyo/coding/music-snatcher/CMakeLists.txt": [
+      {
+        "label": "CMAKE_CXX_STANDARD",
+        "kind": 12,
+        "detail": "Value",
+        "documentation": "defined variable\nfrom: /home/neyo/coding/music-snatcher/CMakeLists.txt"
+      },
+      {
+        "label": "CMAKE_CXX_STANDARD_REQUIRED",
+        "kind": 12,
+        "detail": "Value",
+        "documentation": "defined variable\nfrom: /home/neyo/coding/music-snatcher/CMakeLists.txt"
+      },
+      {
+        "label": "CMAKE_EXPORT_COMPILE_COMMANDS",
+        "kind": 12,
+        "detail": "Value",
+        "documentation": "defined variable\nfrom: /home/neyo/coding/music-snatcher/CMakeLists.txt"
+      }
+    ]
+  }
+}
