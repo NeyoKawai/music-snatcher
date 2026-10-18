@@ -1,23 +1,62 @@
+#include <cstdlib>
+#include <filesystem>
 #include <iostream>
+#include <string>
 #include <vector>
-/* SRC FILES */
+
 #include "downloader.h"
-int main(void) {
-  std::string home = std::getenv("HOME");
-  std::string out_dir = home + "/Snatched Music/";
-  if (!can_resolve("www.youtube.com")) {
-    std::cerr << "DNS can't resolve youtube.com, check your VPN/DNS.\n";
+
+namespace fs = std::filesystem;
+
+int main(int argc, char **argv) {
+  const char *home = std::getenv("HOME");
+
+  DownloadOptions opts;
+  opts.out_dir = fs::path(home ? home : ".") / "Snatched Music";
+  const fs::path list_path = argc > 1 ? argv[1] : "music_list.txt";
+
+  std::error_code ec;
+  fs::create_directories(opts.out_dir, ec);
+  if (ec) {
+    std::cerr << "can't create " << opts.out_dir << ": " << ec.message()
+              << '\n';
     return 2;
   }
-  std::vector<std::string> queries = read_lines("music_list.txt");
-  int failed = 0;
 
+  if (!can_resolve("www.youtube.com")) {
+    std::cerr << "warning: DNS can't resolve youtube.com, check VPN/DNS\n";
+  }
+
+  std::vector<std::string> queries;
+  try {
+    queries = read_lines(list_path);
+  } catch (const std::exception &e) {
+    std::cerr << e.what() << '\n';
+    return 2;
+  }
+
+  std::size_t failed = 0;
   for (const auto &q : queries) {
     std::cout << "==> " << q << '\n';
-    if (download("ytsearch1:" + q, out_dir) != 0) {
-      std::cerr << "can't be downloaded: " << q << '\n';
-      ++failed;
+    try {
+      if (download(q, opts) != 0) {
+        std::cerr << "can't be downloaded: " << q << '\n';
+        ++failed;
+      }
+    } catch (const std::exception &e) {
+      std::cerr << e.what() << '\n';
+      return 2;
     }
   }
+
+  const std::size_t total = queries.size();
+  std::cout << "\n====================================\n"
+            << "Download finished!\n"
+            << "Total: " << total << '\n'
+            << "Success: " << total - failed << '\n';
+  if (failed > 0)
+    std::cout << "Failed: " << failed << '\n';
+  std::cout << "====================================\n";
+
   return failed == 0 ? 0 : 1;
 }
