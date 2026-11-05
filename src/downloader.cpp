@@ -3,6 +3,7 @@
 #include <cerrno>
 #include <cstring>
 #include <fstream>
+#include <iostream>
 #include <netdb.h>
 #include <spawn.h>
 #include <stdexcept>
@@ -96,6 +97,6 @@ int download(const std::string &query, const DownloadOptions &opts) {
   if (!opts.archive.empty()) {
     args.insert(args.end(), {"--download-archive", opts.archive.string()});
   }
-  args.push_back(opts.search_prefix + query);
+  args.push_back(opts.search_prefix2 + query);
   return run_process(std::move(args));
 }
