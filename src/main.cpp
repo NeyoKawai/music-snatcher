@@ -1,3 +1,5 @@
+// i'll remake it later. promise
+
 #include <cstdlib>
 #include <filesystem>
 #include <iostream>

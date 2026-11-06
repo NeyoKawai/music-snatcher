@@ -13,8 +13,6 @@
 extern char **environ;
 
 namespace {
-
-// Возвращает код выхода, 128+N если убит сигналом N, -1 при ошибке запуска.
 int run_process(std::vector<std::string> args) {
   std::vector<char *> argv;
   for (auto &a : args)
