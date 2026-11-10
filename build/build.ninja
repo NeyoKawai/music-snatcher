@@ -49,22 +49,54 @@ cmake_ninja_workdir = /home/neyo/coding/music-snatcher/build/
 
 build cmake_object_order_depends_target_snatcher: phony || .
 
-build CMakeFiles/snatcher.dir/src/downloader.cpp.o: CXX_COMPILER__snatcher_unscanned_Debug /home/neyo/coding/music-snatcher/src/downloader.cpp || cmake_object_order_depends_target_snatcher
-  CONFIG = Debug
-  DEFINES = -DPROJECT_DIR=\"/home/neyo/coding/music-snatcher\"
-  DEP_FILE = CMakeFiles/snatcher.dir/src/downloader.cpp.o.d
-  FLAGS = -g -std=gnu++20 -Wall -Wextra -Wpedantic
-  OBJECT_DIR = CMakeFiles/snatcher.dir
-  OBJECT_FILE_DIR = CMakeFiles/snatcher.dir/src
-  TARGET_SUPPORT_DIR = CMakeFiles/snatcher.dir
-
 build CMakeFiles/snatcher.dir/src/main.cpp.o: CXX_COMPILER__snatcher_unscanned_Debug /home/neyo/coding/music-snatcher/src/main.cpp || cmake_object_order_depends_target_snatcher
   CONFIG = Debug
   DEFINES = -DPROJECT_DIR=\"/home/neyo/coding/music-snatcher\"
   DEP_FILE = CMakeFiles/snatcher.dir/src/main.cpp.o.d
   FLAGS = -g -std=gnu++20 -Wall -Wextra -Wpedantic
+  INCLUDES = -I/home/neyo/coding/music-snatcher/src/headers
   OBJECT_DIR = CMakeFiles/snatcher.dir
   OBJECT_FILE_DIR = CMakeFiles/snatcher.dir/src
+  TARGET_SUPPORT_DIR = CMakeFiles/snatcher.dir
+
+build CMakeFiles/snatcher.dir/src/download/downloader.cpp.o: CXX_COMPILER__snatcher_unscanned_Debug /home/neyo/coding/music-snatcher/src/download/downloader.cpp || cmake_object_order_depends_target_snatcher
+  CONFIG = Debug
+  DEFINES = -DPROJECT_DIR=\"/home/neyo/coding/music-snatcher\"
+  DEP_FILE = CMakeFiles/snatcher.dir/src/download/downloader.cpp.o.d
+  FLAGS = -g -std=gnu++20 -Wall -Wextra -Wpedantic
+  INCLUDES = -I/home/neyo/coding/music-snatcher/src/headers
+  OBJECT_DIR = CMakeFiles/snatcher.dir
+  OBJECT_FILE_DIR = CMakeFiles/snatcher.dir/src/download
+  TARGET_SUPPORT_DIR = CMakeFiles/snatcher.dir
+
+build CMakeFiles/snatcher.dir/src/config/config.cpp.o: CXX_COMPILER__snatcher_unscanned_Debug /home/neyo/coding/music-snatcher/src/config/config.cpp || cmake_object_order_depends_target_snatcher
+  CONFIG = Debug
+  DEFINES = -DPROJECT_DIR=\"/home/neyo/coding/music-snatcher\"
+  DEP_FILE = CMakeFiles/snatcher.dir/src/config/config.cpp.o.d
+  FLAGS = -g -std=gnu++20 -Wall -Wextra -Wpedantic
+  INCLUDES = -I/home/neyo/coding/music-snatcher/src/headers
+  OBJECT_DIR = CMakeFiles/snatcher.dir
+  OBJECT_FILE_DIR = CMakeFiles/snatcher.dir/src/config
+  TARGET_SUPPORT_DIR = CMakeFiles/snatcher.dir
+
+build CMakeFiles/snatcher.dir/src/ui/menu.cpp.o: CXX_COMPILER__snatcher_unscanned_Debug /home/neyo/coding/music-snatcher/src/ui/menu.cpp || cmake_object_order_depends_target_snatcher
+  CONFIG = Debug
+  DEFINES = -DPROJECT_DIR=\"/home/neyo/coding/music-snatcher\"
+  DEP_FILE = CMakeFiles/snatcher.dir/src/ui/menu.cpp.o.d
+  FLAGS = -g -std=gnu++20 -Wall -Wextra -Wpedantic
+  INCLUDES = -I/home/neyo/coding/music-snatcher/src/headers
+  OBJECT_DIR = CMakeFiles/snatcher.dir
+  OBJECT_FILE_DIR = CMakeFiles/snatcher.dir/src/ui
+  TARGET_SUPPORT_DIR = CMakeFiles/snatcher.dir
+
+build CMakeFiles/snatcher.dir/src/utils/logger.cpp.o: CXX_COMPILER__snatcher_unscanned_Debug /home/neyo/coding/music-snatcher/src/utils/logger.cpp || cmake_object_order_depends_target_snatcher
+  CONFIG = Debug
+  DEFINES = -DPROJECT_DIR=\"/home/neyo/coding/music-snatcher\"
+  DEP_FILE = CMakeFiles/snatcher.dir/src/utils/logger.cpp.o.d
+  FLAGS = -g -std=gnu++20 -Wall -Wextra -Wpedantic
+  INCLUDES = -I/home/neyo/coding/music-snatcher/src/headers
+  OBJECT_DIR = CMakeFiles/snatcher.dir
+  OBJECT_FILE_DIR = CMakeFiles/snatcher.dir/src/utils
   TARGET_SUPPORT_DIR = CMakeFiles/snatcher.dir
 
 
@@ -75,7 +107,7 @@ build CMakeFiles/snatcher.dir/src/main.cpp.o: CXX_COMPILER__snatcher_unscanned_D
 #############################################
 # Link the executable snatcher
 
-build snatcher: CXX_EXECUTABLE_LINKER__snatcher_Debug CMakeFiles/snatcher.dir/src/downloader.cpp.o CMakeFiles/snatcher.dir/src/main.cpp.o
+build snatcher: CXX_EXECUTABLE_LINKER__snatcher_Debug CMakeFiles/snatcher.dir/src/main.cpp.o CMakeFiles/snatcher.dir/src/download/downloader.cpp.o CMakeFiles/snatcher.dir/src/config/config.cpp.o CMakeFiles/snatcher.dir/src/ui/menu.cpp.o CMakeFiles/snatcher.dir/src/utils/logger.cpp.o
   CONFIG = Debug
   DEP_FILE = CMakeFiles/snatcher.dir/link.d
   FLAGS = -g
@@ -131,14 +163,14 @@ build all: phony snatcher
 #############################################
 # Re-run CMake if any of its inputs changed.
 
-build build.ninja /home/neyo/coding/music-snatcher/build/cmake_install.cmake: RERUN_CMAKE | /home/neyo/coding/music-snatcher/CMakeLists.txt /usr/share/cmake/Modules/CMakeCXXInformation.cmake /usr/share/cmake/Modules/CMakeCommonLanguageInclude.cmake /usr/share/cmake/Modules/CMakeGenericSystem.cmake /usr/share/cmake/Modules/CMakeInitializeConfigs.cmake /usr/share/cmake/Modules/CMakeLanguageInformation.cmake /usr/share/cmake/Modules/CMakeSystemSpecificInformation.cmake /usr/share/cmake/Modules/CMakeSystemSpecificInitialize.cmake /usr/share/cmake/Modules/Compiler/CMakeCommonCompilerMacros.cmake /usr/share/cmake/Modules/Compiler/GNU-CXX.cmake /usr/share/cmake/Modules/Compiler/GNU.cmake /usr/share/cmake/Modules/Internal/CMakeCXXLinkerInformation.cmake /usr/share/cmake/Modules/Internal/CMakeCommonLinkerInformation.cmake /usr/share/cmake/Modules/Linker/GNU-CXX.cmake /usr/share/cmake/Modules/Linker/GNU.cmake /usr/share/cmake/Modules/Platform/Linker/GNU.cmake /usr/share/cmake/Modules/Platform/Linker/Linux-GNU-CXX.cmake /usr/share/cmake/Modules/Platform/Linker/Linux-GNU.cmake /usr/share/cmake/Modules/Platform/Linux-GNU-CXX.cmake /usr/share/cmake/Modules/Platform/Linux-GNU.cmake /usr/share/cmake/Modules/Platform/Linux-Initialize.cmake /usr/share/cmake/Modules/Platform/Linux.cmake /usr/share/cmake/Modules/Platform/UnixPaths.cmake CMakeCache.txt CMakeFiles/4.4.4/CMakeCXXCompiler.cmake CMakeFiles/4.4.4/CMakeSystem.cmake
+build build.ninja /home/neyo/coding/music-snatcher/build/cmake_install.cmake: RERUN_CMAKE | /home/neyo/coding/music-snatcher/CMakeLists.txt /usr/share/cmake/Modules/CMakeCXXInformation.cmake /usr/share/cmake/Modules/CMakeCommonLanguageInclude.cmake /usr/share/cmake/Modules/CMakeGenericSystem.cmake /usr/share/cmake/Modules/CMakeInitializeConfigs.cmake /usr/share/cmake/Modules/CMakeLanguageInformation.cmake /usr/share/cmake/Modules/CMakeSystemSpecificInformation.cmake /usr/share/cmake/Modules/CMakeSystemSpecificInitialize.cmake /usr/share/cmake/Modules/Compiler/CMakeCommonCompilerMacros.cmake /usr/share/cmake/Modules/Compiler/GNU-CXX.cmake /usr/share/cmake/Modules/Compiler/GNU.cmake /usr/share/cmake/Modules/Internal/CMakeCXXLinkerInformation.cmake /usr/share/cmake/Modules/Internal/CMakeCommonLinkerInformation.cmake /usr/share/cmake/Modules/Linker/GNU-CXX.cmake /usr/share/cmake/Modules/Linker/GNU.cmake /usr/share/cmake/Modules/Platform/Linker/GNU.cmake /usr/share/cmake/Modules/Platform/Linker/Linux-GNU-CXX.cmake /usr/share/cmake/Modules/Platform/Linker/Linux-GNU.cmake /usr/share/cmake/Modules/Platform/Linux-GNU-CXX.cmake /usr/share/cmake/Modules/Platform/Linux-GNU.cmake /usr/share/cmake/Modules/Platform/Linux-Initialize.cmake /usr/share/cmake/Modules/Platform/Linux.cmake /usr/share/cmake/Modules/Platform/UnixPaths.cmake CMakeCache.txt CMakeFiles/4.4.5/CMakeCXXCompiler.cmake CMakeFiles/4.4.5/CMakeSystem.cmake
   pool = console
 
 
 #############################################
 # A missing CMake input file is not an error.
 
-build /home/neyo/coding/music-snatcher/CMakeLists.txt /usr/share/cmake/Modules/CMakeCXXInformation.cmake /usr/share/cmake/Modules/CMakeCommonLanguageInclude.cmake /usr/share/cmake/Modules/CMakeGenericSystem.cmake /usr/share/cmake/Modules/CMakeInitializeConfigs.cmake /usr/share/cmake/Modules/CMakeLanguageInformation.cmake /usr/share/cmake/Modules/CMakeSystemSpecificInformation.cmake /usr/share/cmake/Modules/CMakeSystemSpecificInitialize.cmake /usr/share/cmake/Modules/Compiler/CMakeCommonCompilerMacros.cmake /usr/share/cmake/Modules/Compiler/GNU-CXX.cmake /usr/share/cmake/Modules/Compiler/GNU.cmake /usr/share/cmake/Modules/Internal/CMakeCXXLinkerInformation.cmake /usr/share/cmake/Modules/Internal/CMakeCommonLinkerInformation.cmake /usr/share/cmake/Modules/Linker/GNU-CXX.cmake /usr/share/cmake/Modules/Linker/GNU.cmake /usr/share/cmake/Modules/Platform/Linker/GNU.cmake /usr/share/cmake/Modules/Platform/Linker/Linux-GNU-CXX.cmake /usr/share/cmake/Modules/Platform/Linker/Linux-GNU.cmake /usr/share/cmake/Modules/Platform/Linux-GNU-CXX.cmake /usr/share/cmake/Modules/Platform/Linux-GNU.cmake /usr/share/cmake/Modules/Platform/Linux-Initialize.cmake /usr/share/cmake/Modules/Platform/Linux.cmake /usr/share/cmake/Modules/Platform/UnixPaths.cmake CMakeCache.txt CMakeFiles/4.4.4/CMakeCXXCompiler.cmake CMakeFiles/4.4.4/CMakeSystem.cmake: phony
+build /home/neyo/coding/music-snatcher/CMakeLists.txt /usr/share/cmake/Modules/CMakeCXXInformation.cmake /usr/share/cmake/Modules/CMakeCommonLanguageInclude.cmake /usr/share/cmake/Modules/CMakeGenericSystem.cmake /usr/share/cmake/Modules/CMakeInitializeConfigs.cmake /usr/share/cmake/Modules/CMakeLanguageInformation.cmake /usr/share/cmake/Modules/CMakeSystemSpecificInformation.cmake /usr/share/cmake/Modules/CMakeSystemSpecificInitialize.cmake /usr/share/cmake/Modules/Compiler/CMakeCommonCompilerMacros.cmake /usr/share/cmake/Modules/Compiler/GNU-CXX.cmake /usr/share/cmake/Modules/Compiler/GNU.cmake /usr/share/cmake/Modules/Internal/CMakeCXXLinkerInformation.cmake /usr/share/cmake/Modules/Internal/CMakeCommonLinkerInformation.cmake /usr/share/cmake/Modules/Linker/GNU-CXX.cmake /usr/share/cmake/Modules/Linker/GNU.cmake /usr/share/cmake/Modules/Platform/Linker/GNU.cmake /usr/share/cmake/Modules/Platform/Linker/Linux-GNU-CXX.cmake /usr/share/cmake/Modules/Platform/Linker/Linux-GNU.cmake /usr/share/cmake/Modules/Platform/Linux-GNU-CXX.cmake /usr/share/cmake/Modules/Platform/Linux-GNU.cmake /usr/share/cmake/Modules/Platform/Linux-Initialize.cmake /usr/share/cmake/Modules/Platform/Linux.cmake /usr/share/cmake/Modules/Platform/UnixPaths.cmake CMakeCache.txt CMakeFiles/4.4.5/CMakeCXXCompiler.cmake CMakeFiles/4.4.5/CMakeSystem.cmake: phony
 
 
 #############################################

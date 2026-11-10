@@ -5,9 +5,8 @@
 
 struct DownloadOptions {
   std::filesystem::path out_dir;
-  std::string cookies_browser = "firefox";
-  std::string search_prefix1 = "ytsearch1:";
-  std::string search_prefix2 = "scsearch1:";
+  std::string cookies_browser;
+  std::string search_prefix;
   std::filesystem::path archive = "archive.txt";
 };
 

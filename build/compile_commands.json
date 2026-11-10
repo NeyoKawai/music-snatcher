@@ -1,14 +1,32 @@
 [
 {
   "directory": "/home/neyo/coding/music-snatcher/build",
-  "command": "/usr/bin/c++ -DPROJECT_DIR=\\\"/home/neyo/coding/music-snatcher\\\" -g -std=gnu++20 -Wall -Wextra -Wpedantic -o CMakeFiles/snatcher.dir/src/downloader.cpp.o -c /home/neyo/coding/music-snatcher/src/downloader.cpp",
-  "file": "/home/neyo/coding/music-snatcher/src/downloader.cpp",
-  "output": "/home/neyo/coding/music-snatcher/build/CMakeFiles/snatcher.dir/src/downloader.cpp.o"
+  "command": "/usr/bin/c++ -DPROJECT_DIR=\\\"/home/neyo/coding/music-snatcher\\\" -I/home/neyo/coding/music-snatcher/src/headers -g -std=gnu++20 -Wall -Wextra -Wpedantic -o CMakeFiles/snatcher.dir/src/main.cpp.o -c /home/neyo/coding/music-snatcher/src/main.cpp",
+  "file": "/home/neyo/coding/music-snatcher/src/main.cpp",
+  "output": "/home/neyo/coding/music-snatcher/build/CMakeFiles/snatcher.dir/src/main.cpp.o"
 },
 {
   "directory": "/home/neyo/coding/music-snatcher/build",
-  "command": "/usr/bin/c++ -DPROJECT_DIR=\\\"/home/neyo/coding/music-snatcher\\\" -g -std=gnu++20 -Wall -Wextra -Wpedantic -o CMakeFiles/snatcher.dir/src/main.cpp.o -c /home/neyo/coding/music-snatcher/src/main.cpp",
-  "file": "/home/neyo/coding/music-snatcher/src/main.cpp",
-  "output": "/home/neyo/coding/music-snatcher/build/CMakeFiles/snatcher.dir/src/main.cpp.o"
+  "command": "/usr/bin/c++ -DPROJECT_DIR=\\\"/home/neyo/coding/music-snatcher\\\" -I/home/neyo/coding/music-snatcher/src/headers -g -std=gnu++20 -Wall -Wextra -Wpedantic -o CMakeFiles/snatcher.dir/src/download/downloader.cpp.o -c /home/neyo/coding/music-snatcher/src/download/downloader.cpp",
+  "file": "/home/neyo/coding/music-snatcher/src/download/downloader.cpp",
+  "output": "/home/neyo/coding/music-snatcher/build/CMakeFiles/snatcher.dir/src/download/downloader.cpp.o"
+},
+{
+  "directory": "/home/neyo/coding/music-snatcher/build",
+  "command": "/usr/bin/c++ -DPROJECT_DIR=\\\"/home/neyo/coding/music-snatcher\\\" -I/home/neyo/coding/music-snatcher/src/headers -g -std=gnu++20 -Wall -Wextra -Wpedantic -o CMakeFiles/snatcher.dir/src/config/config.cpp.o -c /home/neyo/coding/music-snatcher/src/config/config.cpp",
+  "file": "/home/neyo/coding/music-snatcher/src/config/config.cpp",
+  "output": "/home/neyo/coding/music-snatcher/build/CMakeFiles/snatcher.dir/src/config/config.cpp.o"
+},
+{
+  "directory": "/home/neyo/coding/music-snatcher/build",
+  "command": "/usr/bin/c++ -DPROJECT_DIR=\\\"/home/neyo/coding/music-snatcher\\\" -I/home/neyo/coding/music-snatcher/src/headers -g -std=gnu++20 -Wall -Wextra -Wpedantic -o CMakeFiles/snatcher.dir/src/ui/menu.cpp.o -c /home/neyo/coding/music-snatcher/src/ui/menu.cpp",
+  "file": "/home/neyo/coding/music-snatcher/src/ui/menu.cpp",
+  "output": "/home/neyo/coding/music-snatcher/build/CMakeFiles/snatcher.dir/src/ui/menu.cpp.o"
+},
+{
+  "directory": "/home/neyo/coding/music-snatcher/build",
+  "command": "/usr/bin/c++ -DPROJECT_DIR=\\\"/home/neyo/coding/music-snatcher\\\" -I/home/neyo/coding/music-snatcher/src/headers -g -std=gnu++20 -Wall -Wextra -Wpedantic -o CMakeFiles/snatcher.dir/src/utils/logger.cpp.o -c /home/neyo/coding/music-snatcher/src/utils/logger.cpp",
+  "file": "/home/neyo/coding/music-snatcher/src/utils/logger.cpp",
+  "output": "/home/neyo/coding/music-snatcher/build/CMakeFiles/snatcher.dir/src/utils/logger.cpp.o"
 }
 ]

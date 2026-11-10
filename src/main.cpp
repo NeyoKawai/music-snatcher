@@ -6,6 +6,7 @@
 #include <string>
 #include <vector>
 
+#include "config.h"
 #include "downloader.h"
 
 namespace fs = std::filesystem;
@@ -13,7 +14,7 @@ namespace fs = std::filesystem;
 int main(int argc, char **argv) {
   const char *home = std::getenv("HOME");
 
-  DownloadOptions opts;
+  DownloadOptions opts = configure();
   opts.out_dir = fs::path(home ? home : ".") / "Snatched Music";
   const fs::path list_path = argc > 1 ? argv[1] : "music_list.txt";
 
@@ -28,7 +29,6 @@ int main(int argc, char **argv) {
   if (!can_resolve("www.youtube.com")) {
     std::cerr << "warning: DNS can't resolve youtube.com, check VPN/DNS\n";
   }
-
   std::vector<std::string> queries;
   try {
     queries = read_lines(list_path);

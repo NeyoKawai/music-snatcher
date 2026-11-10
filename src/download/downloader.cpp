@@ -95,6 +95,6 @@ int download(const std::string &query, const DownloadOptions &opts) {
   if (!opts.archive.empty()) {
     args.insert(args.end(), {"--download-archive", opts.archive.string()});
   }
-  args.push_back(opts.search_prefix2 + query);
+  args.push_back(opts.search_prefix + query);
   return run_process(std::move(args));
 }
