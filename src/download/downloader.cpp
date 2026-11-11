@@ -92,9 +92,9 @@ int download(const std::string &query, const DownloadOptions &opts) {
   if (!opts.cookies_browser.empty()) {
     args.insert(args.end(), {"--cookies-from-browser", opts.cookies_browser});
   }
-  if (!opts.archive.empty()) {
-    args.insert(args.end(), {"--download-archive", opts.archive.string()});
-  }
+  // if (!opts.archive.empty()) {
+  //   args.insert(args.end(), {"--download-archive", opts.archive.string()});
+  // }
   args.push_back(opts.search_prefix + query);
   return run_process(std::move(args));
 }

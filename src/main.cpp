@@ -12,10 +12,12 @@
 namespace fs = std::filesystem;
 
 int main(int argc, char **argv) {
-  const char *home = std::getenv("HOME");
+  // const char *home = std::getenv("HOME");
 
   DownloadOptions opts = configure();
-  opts.out_dir = fs::path(home ? home : ".") / "Snatched Music";
+
+  std::cout << "Output directory: " << fs::absolute(opts.out_dir) << '\n';
+  // opts.out_dir = fs::path(home ? home : ".") / "Snatched Music";
   const fs::path list_path = argc > 1 ? argv[1] : "music_list.txt";
 
   std::error_code ec;
@@ -59,6 +61,5 @@ int main(int argc, char **argv) {
   if (failed > 0)
     std::cout << "Failed: " << failed << '\n';
   std::cout << "====================================\n";
-
   return failed == 0 ? 0 : 1;
 }
