@@ -1,19 +1,21 @@
 // i'll remake it later. promise
-
 #include <cstdlib>
 #include <filesystem>
 #include <iostream>
+#include <ncurses.h>
 #include <string>
 #include <vector>
 
 #include "config.h"
 #include "downloader.h"
+#include "menu.hpp"
 
 namespace fs = std::filesystem;
 
 int main(int argc, char **argv) {
-  // const char *home = std::getenv("HOME");
+  greeter_screen(); // Start Menu
 
+  // const char *home = std::getenv("HOME");
   DownloadOptions opts = configure();
 
   std::cout << "Output directory: " << fs::absolute(opts.out_dir) << '\n';

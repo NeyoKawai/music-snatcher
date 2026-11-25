@@ -27,3 +27,13 @@ target_compile_options(snatcher PRIVATE
 target_compile_definitions(snatcher PRIVATE
     PROJECT_DIR="${CMAKE_SOURCE_DIR}"
 )
+find_package(Curses REQUIRED)
+
+target_include_directories(snatcher PRIVATE
+    ${CMAKE_SOURCE_DIR}/src/headers
+    ${CURSES_INCLUDE_DIRS}
+)
+
+target_link_libraries(snatcher PRIVATE
+    ${CURSES_LIBRARIES}
+)
