@@ -1,80 +1,60 @@
 #include "config.h"
-#include "downloader.h"
-#include <iostream>
+#include <cstdlib>
+#include <fstream>
 
-DownloadOptions configure() {
-  DownloadOptions options;
+std::filesystem::path default_music_dir() {
+  if (const char *xdg = std::getenv("XDG_MUSIC_DIR"); xdg && *xdg)
+    return xdg;
+  if (const char *home = std::getenv("HOME"); home && *home)
+    return std::filesystem::path(home) / "Music";
+  return std::filesystem::current_path() / "Music";
+}
 
-  int choice;
-  std::cout << "\033[2J\033[1;1H";
-  std::cout << "###########################################\n";
-  std::cout << "# Welcome to Music Snatcher configuartion!#\n";
-  std::cout << "##########################################\n";
+std::filesystem::path default_config_path() {
+  if (const char *xdg = std::getenv("XDG_CONFIG_HOME"); xdg && *xdg)
+    return std::filesystem::path(xdg) / "music-snatch" / "config";
+  if (const char *home = std::getenv("HOME"); home && *home)
+    return std::filesystem::path(home) / ".config" / "music-snatch" / "config";
+  return std::filesystem::current_path() / "music-snatch.conf";
+}
 
-  std::cout << "Select Your Download Source\n";
-  std::cout << "1. Youtube\n";
-  std::cout << "2. SoundCloud\n";
-  std::cout << "3. Youtube Music\n";
+DownloadOptions load_options(const std::filesystem::path &path) {
+  DownloadOptions o;
+  o.out_dir = default_music_dir(); // дефолты, если файла нет
 
-  std::cin >> choice;
+  std::ifstream in(path);
+  if (!in)
+    return o; // нет файла — вернуть дефолты
 
-  switch (choice) {
-  case 1:
-    options.search_prefix = "ytsearch1:";
-    break;
-  case 2:
-    options.search_prefix = "scsearch1:";
-    break;
-  case 3:
-    options.search_prefix = "ytmsearch1:";
-    break;
-  default:
-    std::cout << "Invalid choice!\n";
-    break;
+  std::string line;
+  while (std::getline(in, line)) {
+    auto eq = line.find('=');
+    if (eq == std::string::npos)
+      continue;
+    std::string key = line.substr(0, eq);
+    std::string val = line.substr(eq + 1);
+
+    if (key == "out_dir")
+      o.out_dir = val;
+    else if (key == "cookies_browser")
+      o.cookies_browser = val;
+    else if (key == "search_prefix")
+      o.search_prefix = val;
+    else if (key == "archive")
+      o.archive = val;
   }
-  std::cout << "\033[2J\033[1;1H";
-  std::cout << "Select Your Browser\n";
-  std::cout << "1. Firefox\n";
-  std::cout << "2. Chrome\n";
-  std::cout << "3. Brave\n";
-  std::cout << "4. Opera\n";
-  std::cout << "5. Chromium\n";
-  std::cout << "6. Edge\n";
-  std::cout << "7. Vivaldi\n";
+  return o;
+}
 
-  std::cin >> choice;
+void save_options(const DownloadOptions &o, const std::filesystem::path &path) {
+  std::error_code ec;
+  std::filesystem::create_directories(path.parent_path(), ec);
 
-  switch (choice) {
-  case 1:
-    options.cookies_browser = "firefox";
-    break;
-  case 2:
-    options.cookies_browser = "chrome";
-    break;
-  case 3:
-    options.cookies_browser = "brave";
-    break;
-  case 4:
-    options.cookies_browser = "opera";
-    break;
-  case 5:
-    options.cookies_browser = "chromium";
-    break;
-  case 6:
-    options.cookies_browser = "edge";
-    break;
-  case 7:
-    options.cookies_browser = "vivaldi";
-    break;
-  default:
-    std::cerr << "Invalid browser selection\n";
-    break;
-  }
-  std::string path;
-  std::cout << "\033[2J\033[1;1H";
-  std::cout << "Now set your PATH!\n";
-  std::getline(std::cin >> std::ws, path);
-  options.out_dir = path;
-  std::cout << "\033[2J\033[1;1H";
-  return options;
+  std::ofstream out(path);
+  if (!out)
+    return;
+  out << "out_dir=" << o.out_dir.string() << "\n"
+      << "cookies_browser=" << o.cookies_browser << "\n"
+      << "search_prefix=" << o.search_prefix << "\n"
+      << "archive=" << o.archive.string() << "\n";
 }

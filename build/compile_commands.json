@@ -28,5 +28,11 @@
   "command": "/usr/bin/c++ -DPROJECT_DIR=\\\"/home/neyo/coding/music-snatcher\\\" -I/home/neyo/coding/music-snatcher/src/headers -g -std=gnu++20 -Wall -Wextra -Wpedantic -o CMakeFiles/snatcher.dir/src/utils/logger.cpp.o -c /home/neyo/coding/music-snatcher/src/utils/logger.cpp",
   "file": "/home/neyo/coding/music-snatcher/src/utils/logger.cpp",
   "output": "/home/neyo/coding/music-snatcher/build/CMakeFiles/snatcher.dir/src/utils/logger.cpp.o"
+},
+{
+  "directory": "/home/neyo/coding/music-snatcher/build",
+  "command": "/usr/bin/c++ -DPROJECT_DIR=\\\"/home/neyo/coding/music-snatcher\\\" -I/home/neyo/coding/music-snatcher/src/headers -g -std=gnu++20 -Wall -Wextra -Wpedantic -o CMakeFiles/snatcher.dir/src/ui/options.cpp.o -c /home/neyo/coding/music-snatcher/src/ui/options.cpp",
+  "file": "/home/neyo/coding/music-snatcher/src/ui/options.cpp",
+  "output": "/home/neyo/coding/music-snatcher/build/CMakeFiles/snatcher.dir/src/ui/options.cpp.o"
 }
 ]

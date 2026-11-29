@@ -12,6 +12,7 @@ add_executable(snatcher
     src/config/config.cpp
     src/ui/menu.cpp
     src/utils/logger.cpp
+    src/ui/options.cpp
 )
 
 target_include_directories(snatcher PRIVATE
@@ -22,6 +23,7 @@ target_compile_options(snatcher PRIVATE
     -Wall
     -Wextra
     -Wpedantic
+    -Wshadow
 )
 
 target_compile_definitions(snatcher PRIVATE

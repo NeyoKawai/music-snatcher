@@ -12,20 +12,30 @@
 namespace fs = std::filesystem;
 
 int main(int argc, char **argv) {
-  DownloadOptions opts;
-  switch (greeter_screen()) {
-  case MenuAction::Start:
-    // snatching_screen(); // Пока что заглушка
-    break;
-  case MenuAction::Settings: {
-    DownloadOptions opts = configure();
-    break;
+  DownloadOptions opts = load_options(default_config_path());
+
+  bool should_download = false;
+  while (!should_download) {
+    switch (greeter_screen()) {
+    case MenuAction::Start:
+      should_download = true;
+      break;
+    case MenuAction::Settings:
+      opts = configure(); // ← без DownloadOptions!
+      save_options(opts, default_config_path());
+      break;
+    case MenuAction::Exit:
+      return 0;
+    }
   }
-  case MenuAction::Exit:
-    return 0;
-  }
+
+  if (opts.out_dir.empty())
+    opts.out_dir = default_music_dir();
+  if (opts.out_dir.empty())
+    opts.out_dir = fs::current_path() / "Music";
+
   std::cout << "Output directory: " << fs::absolute(opts.out_dir) << '\n';
-  // opts.out_dir = fs::path(home ? home : ".") / "Snatched Music";
+
   const fs::path list_path = argc > 1 ? argv[1] : "music_list.txt";
 
   std::error_code ec;
@@ -39,6 +49,7 @@ int main(int argc, char **argv) {
   if (!can_resolve("www.youtube.com")) {
     std::cerr << "warning: DNS can't resolve youtube.com, check VPN/DNS\n";
   }
+
   std::vector<std::string> queries;
   try {
     queries = read_lines(list_path);
