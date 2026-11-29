@@ -5,12 +5,11 @@ enum class MenuAction { Start, Settings, Exit };
 class Menu {
 public:
   Menu();
+  void draw();
   MenuAction run();
 
 private:
-  void draw();
-
   int selected = 0;
 };
 
-void greeter_screen();
+MenuAction greeter_screen();

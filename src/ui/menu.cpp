@@ -1,5 +1,5 @@
-
 #include "menu.hpp"
+#include <clocale>
 #include <ncurses.h>
 #include <string>
 #include <vector>
@@ -16,49 +16,81 @@ void Menu::draw() {
 
   int height, width;
   getmaxyx(stdscr, height, width);
+  if (width < 80 || height < 24) {
+    mvprintw(0, 0, "Terminal too small (min 80x24)");
+    refresh();
+    return;
+  }
+  std::string title = "MUSIC SNATCH";
+  int title_x = (width - (int)title.size()) / 2;
+  attron(A_BOLD);
+  mvprintw(1, title_x, "~ %s ~", title.c_str());
+  attroff(A_BOLD);
 
-  // Header
-  mvprintw(1, 2, "Music Snatch");
   mvhline(2, 2, ACS_HLINE, width - 4);
-
-  // Menu
-  int menu_x = 4;
-  int menu_y = height / 2 - 2;
+  mvprintw(2, 2, "♪");
+  mvprintw(2, width - 3, "♪");
 
   std::vector<MenuItem> items = {{"Start", MenuAction::Start},
                                  {"Settings", MenuAction::Settings},
                                  {"Exit", MenuAction::Exit}};
 
-  for (int i = 0; i < items.size(); i++) {
-    if (i == selected) {
+  const int menu_w = 22;
+  const int menu_h = (int)items.size() * 2 + 2;
+  const int menu_x = 4;
+  const int menu_y = height / 2 - menu_h / 2;
+
+  mvaddch(menu_y, menu_x, ACS_ULCORNER);
+  mvaddch(menu_y, menu_x + menu_w - 1, ACS_URCORNER);
+  mvaddch(menu_y + menu_h - 1, menu_x, ACS_LLCORNER);
+  mvaddch(menu_y + menu_h - 1, menu_x + menu_w - 1, ACS_LRCORNER);
+
+  for (int i = 1; i < menu_x - 1; i++) {
+    mvaddch(menu_y, menu_x + i, ACS_HLINE);
+    mvaddch(menu_y + menu_h - 1, menu_x + i, ACS_HLINE);
+  }
+  for (int i = 1; i < menu_h - 1; i++) {
+    mvaddch(menu_y + i, menu_x, ACS_VLINE);
+    mvaddch(menu_y + i, menu_x + menu_w - 1, ACS_VLINE);
+  }
+
+  for (size_t i = 0; i < items.size(); i++) {
+    int item_y = menu_y + 1 + (int)i * 2;
+    if ((int)i == selected) {
       attron(A_REVERSE | A_BOLD);
-      mvprintw(menu_y + i, menu_x, " > %s ", items[i].title.c_str());
+      mvprintw(item_y, menu_x + 1, " > %-16s ", items[i].title.c_str());
       attroff(A_REVERSE | A_BOLD);
     } else {
-      mvprintw(menu_y + i, menu_x, "   %s", items[i].title.c_str());
+      mvprintw(item_y, menu_x + 1, "   %-16s ", items[i].title.c_str());
     }
   }
 
-  // ASCII art
-  int art_x = width / 2 + 5;
-  int art_y = height / 2 - 3;
+  int art_x = width / 2 + 6;
+  int art_y = height / 2 - 6;
+  const char *vinyl[] = {
+      "        .--------.        ",   "      .'          '.      ",
+      "     /   .------.   \\     ",  "    /   /        \\   \\    ",
+      "   |   |    o     |   |   ",   "   |   |          |   |   ",
+      "    \\   \\        /   /    ", "     \\   '------'   /     ",
+      "      '.          .'      ",   "        '--------'        ",
+  };
+  for (int i = 0; i < 10; i++) {
+    mvprintw(art_y + i, art_x, "%s", vinyl[i]);
+  }
 
-  mvprintw(art_y, art_x, " /\\_/\\\\");
-  mvprintw(art_y + 1, art_x, "( o.o )");
-  mvprintw(art_y + 2, art_x, " > ^ <");
-
-  mvprintw(art_y + 4, art_x, "N E Y O");
-  mvprintw(art_y + 5, art_x, "SYSTEM");
+  mvprintw(art_y - 1, art_x + 2, "♪");
+  mvprintw(art_y + 1, art_x + 27, "♫");
+  mvprintw(art_y + 8, art_x - 2, "♫");
 
   // Footer
   mvhline(height - 3, 2, ACS_HLINE, width - 4);
-  mvprintw(height - 2, 2, "UP/DOWN: Navigate | ENTER: Select | Q: Exit");
-
+  mvprintw(height - 3, 2, "┤");
+  mvprintw(height - 3, width - 3, "├");
+  mvprintw(height - 2, 2, " ↑↓: Navigate  │  ENTER: Select  │  Q: Quit ");
   refresh();
 }
 
 MenuAction Menu::run() {
-  // Постоянный список пунктов пока находится в draw().
   int ch;
 
   while (true) {
@@ -76,15 +108,23 @@ MenuAction Menu::run() {
 
     case '\n':
     case KEY_ENTER:
-      return static_cast<MenuAction>(selected);
-
+      switch (selected) {
+      case 0:
+        return MenuAction::Start;
+      case 1:
+        return MenuAction::Settings;
+      case 2:
+        return MenuAction::Exit;
+      }
+      break;
     case 'q':
     case 'Q':
       return MenuAction::Exit;
     }
   }
 }
-void greeter_screen() {
+MenuAction greeter_screen() {
+  setlocale(LC_ALL, "");
   initscr();
   cbreak();
   noecho();
@@ -94,14 +134,5 @@ void greeter_screen() {
   Menu menu;
   MenuAction action = menu.run();
   endwin();
-  switch (action) {
-  case MenuAction::Start:
-    // START
-    break;
-  case MenuAction::Settings:
-    // SETTINGS
-    break;
-  case MenuAction::Exit:
-    exit(0);
-  }
+  return action;
 }

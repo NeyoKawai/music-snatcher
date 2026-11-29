@@ -1,4 +1,3 @@
-// i'll remake it later. promise
 #include <cstdlib>
 #include <filesystem>
 #include <iostream>
@@ -13,11 +12,18 @@
 namespace fs = std::filesystem;
 
 int main(int argc, char **argv) {
-  greeter_screen(); // Start Menu
-
-  // const char *home = std::getenv("HOME");
-  DownloadOptions opts = configure();
-
+  DownloadOptions opts;
+  switch (greeter_screen()) {
+  case MenuAction::Start:
+    // snatching_screen(); // Пока что заглушка
+    break;
+  case MenuAction::Settings: {
+    DownloadOptions opts = configure();
+    break;
+  }
+  case MenuAction::Exit:
+    return 0;
+  }
   std::cout << "Output directory: " << fs::absolute(opts.out_dir) << '\n';
   // opts.out_dir = fs::path(home ? home : ".") / "Snatched Music";
   const fs::path list_path = argc > 1 ? argv[1] : "music_list.txt";
