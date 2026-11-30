@@ -1,4 +1,4 @@
-#include "config.h"
+#include "config.hpp"
 #include <cstdlib>
 #include <fstream>
 
@@ -20,11 +20,11 @@ std::filesystem::path default_config_path() {
 
 DownloadOptions load_options(const std::filesystem::path &path) {
   DownloadOptions o;
-  o.out_dir = default_music_dir(); // дефолты, если файла нет
+  o.out_dir = default_music_dir();
 
   std::ifstream in(path);
   if (!in)
-    return o; // нет файла — вернуть дефолты
+    return o;
 
   std::string line;
   while (std::getline(in, line)) {

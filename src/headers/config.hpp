@@ -1,6 +1,5 @@
 #pragma once
-#include "downloader.h"
-#include "options.h"
+#include "downloader.hpp"
 #include <filesystem>
 // Куда сохранять по умолчанию: $XDG_MUSIC_DIR, иначе $HOME/Music,
 // иначе ./Music (если HOME не задан — например, в контейнере).

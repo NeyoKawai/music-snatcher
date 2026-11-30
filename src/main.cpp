@@ -5,9 +5,10 @@
 #include <string>
 #include <vector>
 
-#include "config.h"
-#include "downloader.h"
+#include "config.hpp"
+#include "downloader.hpp"
 #include "menu.hpp"
+#include "options.hpp"
 
 namespace fs = std::filesystem;
 
@@ -21,8 +22,11 @@ int main(int argc, char **argv) {
       should_download = true;
       break;
     case MenuAction::Settings:
-      opts = configure(); // ← без DownloadOptions!
+      opts = configure();
       save_options(opts, default_config_path());
+      break;
+    case MenuAction::MusicList:
+      open_music_list();
       break;
     case MenuAction::Exit:
       return 0;

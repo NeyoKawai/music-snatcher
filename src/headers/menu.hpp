@@ -1,6 +1,6 @@
 #pragma once
 
-enum class MenuAction { Start, Settings, Exit };
+enum class MenuAction { Start, Settings, MusicList, Exit };
 
 class Menu {
 public:
@@ -13,3 +13,4 @@ private:
 };
 
 MenuAction greeter_screen();
+void open_music_list();

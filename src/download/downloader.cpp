@@ -1,4 +1,4 @@
-#include "downloader.h"
+#include "downloader.hpp"
 
 #include <cerrno>
 #include <cstring>
@@ -86,6 +86,7 @@ int download(const std::string &query, const DownloadOptions &opts) {
       "best",
       "--embed-metadata",
       "--embed-thumbnail",
+      "--no-overwrites",
       "-o",
       "%(artist,uploader)s - %(title)s.%(ext)s",
   };
@@ -95,6 +96,7 @@ int download(const std::string &query, const DownloadOptions &opts) {
   // if (!opts.archive.empty()) {
   //   args.insert(args.end(), {"--download-archive", opts.archive.string()});
   // }
+  // Unused yet...
   args.push_back(opts.search_prefix + query);
   return run_process(std::move(args));
 }

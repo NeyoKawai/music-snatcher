@@ -1,3 +1,0 @@
-/home/neyo/coding/music-snatcher/build/CMakeFiles/snatcher.dir
-/home/neyo/coding/music-snatcher/build/CMakeFiles/edit_cache.dir
-/home/neyo/coding/music-snatcher/build/CMakeFiles/rebuild_cache.dir

@@ -1,10 +1,8 @@
-#include "options.h"
+#include "options.hpp"
 
 #include <ncurses.h>
 #include <string>
 #include <vector>
-
-// ─── Переиспользуемые виджеты ──────────────────────────────────
 
 namespace {
 
@@ -28,7 +26,6 @@ void draw_frame(const Frame &f) {
   attroff(A_REVERSE);
 }
 
-// Возвращает индекс или -1 при ESC.
 int select_from_list(int y, int x, int width,
                      const std::vector<std::string> &items, int initial = 0) {
   int sel = initial;
@@ -37,7 +34,7 @@ int select_from_list(int y, int x, int width,
   (void)h;
   (void)w;
 
-  while (true) {
+  while (1) {
     for (size_t i = 0; i < items.size(); i++) {
       bool active = ((int)i == sel);
       if (active)
@@ -61,46 +58,59 @@ int select_from_list(int y, int x, int width,
   }
 }
 
-// Ввод строки с предзаполненным текстом. ESC — отмена (возвращает initial).
 std::string input_line(int y, int x, int width, const std::string &initial) {
-  echo();
+  noecho();
   curs_set(1);
 
   std::string buf = initial;
-  int cx = x; // позиция курсора в экранных координатах
+  int pos = (int)buf.size();
 
   auto redraw = [&]() {
+    int offset = 0;
+
+    // Горизонтальная прокрутка
+    if (pos >= width)
+      offset = pos - width + 1;
+
     mvhline(y, x, ' ', width);
-    mvprintw(y, x, "%.*s", width, buf.c_str());
-    move(y, cx);
+    mvprintw(y, x, "%.*s", width, buf.c_str() + offset);
+    move(y, x + pos - offset);
     refresh();
   };
+
   redraw();
 
   while (true) {
     int ch = getch();
+
     if (ch == '\n' || ch == KEY_ENTER)
       break;
+
     if (ch == 27) {
       buf = initial;
       break;
-    } // ESC — вернуть дефолт
-    if ((ch == KEY_BACKSPACE || ch == 127) && cx > x) {
-      buf.erase(cx - x - 1, 1);
-      cx--;
-    } else if (ch >= 32 && ch < 127 && cx < x + width) {
-      buf.insert(cx - x, 1, (char)ch);
-      cx++;
     }
+
+    if (ch == KEY_LEFT && pos > 0) {
+      pos--;
+    } else if (ch == KEY_RIGHT && pos < (int)buf.size()) {
+      pos++;
+    } else if ((ch == KEY_BACKSPACE || ch == 127 || ch == 8) && pos > 0) {
+      buf.erase(pos - 1, 1);
+      pos--;
+    } else if (ch == KEY_DC && pos < (int)buf.size()) {
+      buf.erase(pos, 1);
+    } else if (ch >= 32 && ch < 127) {
+      buf.insert(pos, 1, (char)ch);
+      pos++;
+    }
+
     redraw();
   }
 
-  noecho();
   curs_set(0);
   return buf;
 }
-
-// Индикатор шага: ●○○
 std::string step_dots(int current, int total) {
   std::string s;
   for (int i = 0; i < total; i++)
@@ -110,15 +120,14 @@ std::string step_dots(int current, int total) {
 
 } // namespace
 
-// ─── Сам визард ─────────────────────────────────────────────────
-
 DownloadOptions configure() {
   DownloadOptions options = load_options(default_config_path());
   const int total_steps = 3;
   const int list_x = 4;
   const int list_w = 32;
 
-  // ── Шаг 1: источник ──
+  /*
+   * reminder to add case when user just put's his link or smth*/
   {
     clear();
     draw_frame({"Settings · Step 1/3",
@@ -139,8 +148,7 @@ DownloadOptions configure() {
              step_dots(0, total_steps).c_str());
   }
 
-  // ── Шаг 2: браузер ──
-  {
+  { // browsers scope
     clear();
     draw_frame({"Settings · Step 2/3",
                 "↑↓: Navigate  │  ENTER: Next  │  ESC: Cancel"});
@@ -161,7 +169,7 @@ DownloadOptions configure() {
              step_dots(1, total_steps).c_str());
   }
 
-  // ── Шаг 3: путь ──
+  // out_dir scope
   {
     clear();
     draw_frame({"Settings · Step 3/3", "ENTER: Confirm  │  ESC: Cancel"});
@@ -173,7 +181,6 @@ DownloadOptions configure() {
     if (!path.empty())
       options.out_dir = path;
 
-    // Проверим существование — предложим создать.
     if (!std::filesystem::exists(options.out_dir)) {
       mvprintw(7, list_x, "Directory doesn't exist. Create? [y/n]");
       int ch = getch();

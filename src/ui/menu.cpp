@@ -1,7 +1,12 @@
 #include "menu.hpp"
 #include <clocale>
+#include <cstdlib>
+#include <filesystem>
 #include <ncurses.h>
+#include <spawn.h>
 #include <string>
+#include <sys/wait.h>
+#include <unistd.h>
 #include <vector>
 
 struct MenuItem {
@@ -33,6 +38,7 @@ void Menu::draw() {
 
   std::vector<MenuItem> items = {{"Start", MenuAction::Start},
                                  {"Settings", MenuAction::Settings},
+                                 {"Music List", MenuAction::MusicList},
                                  {"Exit", MenuAction::Exit}};
 
   const int menu_w = 22;
@@ -93,17 +99,17 @@ void Menu::draw() {
 MenuAction Menu::run() {
   int ch;
 
-  while (true) {
+  while (1) {
     draw();
     ch = getch();
 
     switch (ch) {
     case KEY_UP:
-      selected = (selected + 2) % 3;
+      selected = (selected + 3) % 4;
       break;
 
     case KEY_DOWN:
-      selected = (selected + 1) % 3;
+      selected = (selected + 1) % 4;
       break;
 
     case '\n':
@@ -114,6 +120,8 @@ MenuAction Menu::run() {
       case 1:
         return MenuAction::Settings;
       case 2:
+        return MenuAction::MusicList;
+      case 3:
         return MenuAction::Exit;
       }
       break;
@@ -135,4 +143,26 @@ MenuAction greeter_screen() {
   MenuAction action = menu.run();
   endwin();
   return action;
+}
+
+extern char **environ;
+// i will not belive if u are TUI app user and have no EDITORS...
+void open_music_list() {
+  const char *editor = std::getenv("EDITOR");
+  if (!editor || !*editor) {
+    editor = "nano";
+  }
+  std::filesystem::path path = "music_list.txt";
+
+  endwin();
+
+  pid_t pid;
+  char *argv[] = {const_cast<char *>(editor), const_cast<char *>(path.c_str()),
+                  nullptr};
+  int status = posix_spawnp(&pid, editor, nullptr, nullptr, argv, environ);
+  if (status == 0) {
+    waitpid(pid, nullptr, 0);
+  }
+  clear();
+  refresh();
 }
