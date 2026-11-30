@@ -1,23 +1,6 @@
 {
-  "date": "2026-11-30T01:58:10.228101108+07:00",
+  "date": "2026-11-30T13:52:27.973934091+07:00",
   "data": {
-    "CMAKE_EXPORT_COMPILE_COMMANDS": {
-      "location": {
-        "uri": "file:///home/neyo/coding/music-snatcher/CMakeLists.txt",
-        "range": {
-          "start": {
-            "line": 6,
-            "character": 4
-          },
-          "end": {
-            "line": 6,
-            "character": 33
-          }
-        }
-      },
-      "document_info": "defined variable\nfrom: /home/neyo/coding/music-snatcher/CMakeLists.txt",
-      "is_function": false
-    },
     "CMAKE_CXX_STANDARD_REQUIRED": {
       "location": {
         "uri": "file:///home/neyo/coding/music-snatcher/CMakeLists.txt",
@@ -29,6 +12,23 @@
           "end": {
             "line": 5,
             "character": 31
+          }
+        }
+      },
+      "document_info": "defined variable\nfrom: /home/neyo/coding/music-snatcher/CMakeLists.txt",
+      "is_function": false
+    },
+    "CMAKE_EXPORT_COMPILE_COMMANDS": {
+      "location": {
+        "uri": "file:///home/neyo/coding/music-snatcher/CMakeLists.txt",
+        "range": {
+          "start": {
+            "line": 6,
+            "character": 4
+          },
+          "end": {
+            "line": 6,
+            "character": 33
           }
         }
       },

@@ -11,7 +11,6 @@ add_executable(snatcher
     src/download/downloader.cpp
     src/config/config.cpp
     src/ui/menu.cpp
-    src/utils/logger.cpp
     src/ui/options.cpp
 )
 
