@@ -12,4 +12,5 @@ struct DownloadOptions {
 
 bool can_resolve(const std::string &host);
 std::vector<std::string> read_lines(const std::filesystem::path &path);
+bool is_url(const std::string &s);
 int download(const std::string &query, const DownloadOptions &opts);

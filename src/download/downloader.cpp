@@ -76,6 +76,10 @@ std::vector<std::string> read_lines(const std::filesystem::path &path) {
   return lines;
 }
 
+bool is_url(const std::string &s) {
+  return s.rfind("http://", 0) == 0 || s.rfind("https://", 0) == 0;
+}
+
 int download(const std::string &query, const DownloadOptions &opts) {
   std::vector<std::string> args = {
       "yt-dlp",
@@ -93,10 +97,10 @@ int download(const std::string &query, const DownloadOptions &opts) {
   if (!opts.cookies_browser.empty()) {
     args.insert(args.end(), {"--cookies-from-browser", opts.cookies_browser});
   }
-  // if (!opts.archive.empty()) {
-  //   args.insert(args.end(), {"--download-archive", opts.archive.string()});
-  // }
-  // Unused yet...
-  args.push_back(opts.search_prefix + query);
+
+  const std::string target =
+      is_url(query) ? query : (opts.search_prefix + query);
+  args.push_back(target);
+
   return run_process(std::move(args));
 }
