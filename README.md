@@ -36,20 +36,22 @@ Requirements
     FFmpeg
 
 FFmpeg is required by yt-dlp for audio extraction and conversion.
-Installation
+## Installation
+FIRST OF ALL U MAY ALWAYS JUST DOWNLOAD RELEASE FILE!!
+
 1. Install dependencies
 
 Choose the instructions for your distribution.
-Arch Linux
+## Arch Linux
 
 sudo pacman -S --needed base-devel cmake ncurses ffmpeg yt-dlp
 
-Debian / Ubuntu
+## Debian / Ubuntu
 
 sudo apt update
 sudo apt install build-essential cmake libncurses-dev ffmpeg yt-dlp
 
-Fedora
+## Fedora
 
 sudo dnf install gcc-c++ cmake ncurses-devel
 
