@@ -20,6 +20,8 @@ Feel free to change some flags of yt-dlp in src/download/downloader.cpp
 - **Music list** — manage a list of tracks to download.
 - **Metadata and thumbnails** — embed available metadata and cover art into downloaded audio files.
 - **Sequential downloads** — process tracks from the music list one by one.
+- **Log files** - two log files with info for each music track
+- **Links support** - just put links in music_list.txt
 
 Requirements
 
@@ -164,9 +166,8 @@ music-snatcher/
 ```
 
 ## To do
- 1. links support
- 2. more sources
- 3. better user expirience
+ 1. more sources
+ 2. better user expirience
 
 ## License
 
