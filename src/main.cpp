@@ -7,6 +7,7 @@
 
 #include "config.hpp"
 #include "downloader.hpp"
+#include "log.hpp"
 #include "menu.hpp"
 #include "options.hpp"
 
@@ -69,6 +70,9 @@ int main(int argc, char **argv) {
       if (download(q, opts) != 0) {
         std::cerr << "can't be downloaded: " << q << '\n';
         ++failed;
+        log_failed(q);
+      } else {
+        log_success(q);
       }
     } catch (const std::exception &e) {
       std::cerr << e.what() << '\n';
